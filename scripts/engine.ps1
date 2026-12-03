@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("mixfix", "clipinn", "viral", "recap", "hiw")]
+    [ValidateSet("mixfix", "clipinn", "viral", "recap", "hiw", "talk")]
     [string]$Engine,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$CommandArgs
@@ -14,6 +14,7 @@ $engineRoot = switch ($Engine) {
     "viral" { Join-Path $root "engines\viral-clip-engine" }
     "recap" { Join-Path $root "engines\recap-engine" }
     "hiw" { Join-Path $root "engines\hiw-studio" }
+    "talk" { Join-Path $root "engines\talk-edit" }
 }
 
 if ($Engine -eq "hiw") {
@@ -50,6 +51,7 @@ try {
         "clipinn" { & $enginePython -m clipinn @CommandArgs }
         "viral" { & $enginePython run.py @CommandArgs }
         "recap" { & $enginePython run.py @CommandArgs }
+        "talk" { & $enginePython talkedit.py @CommandArgs }
     }
     exit $LASTEXITCODE
 } finally {

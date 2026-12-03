@@ -303,3 +303,20 @@ with local agents.
 - Keep operator/manual mode as the agent default. API backends remain opt-in.
 - Make the home screen identify itself as the CutLab video editor and explain
   how to start each bundled engine.
+
+# 2026-12-03 — Talk Edit engine packages the Smart System Guy re-edit pipeline
+
+The owner asked for the talking-head re-edit used on Smart System Guy Video 01 to
+become a reusable engine. Viral Clip Engine and Clipinn select many short clips; this
+re-orders one long talk into one story-ordered cut with fillers removed, so it is a
+new engine. It adapts the proven scripts (build_edit.py, plan_v2.py, audio_preview.py,
+join_test.py, master.py and the Video01 composition) and does not rebuild them.
+
+- `engines/talk-edit`: `talkedit.py` CLI (new, transcribe, preview, jointest, cut,
+  render, master) plus a generic Remotion composition whose theme and end-card copy
+  come from the plan.
+- Operator mode: the agent writes `plan.py` from the transcripts; there are no LLM API calls.
+- FFmpeg resolution mirrors `cutlab/config.py` (`CUTLAB_FFMPEG`, then the ffprobe sibling),
+  because the engine venv cannot import the server package.
+- Verified: replaying the Video 01 plan reproduces its 65-piece cut exactly.
+- Output enters CutLab through Media Library import, like the other non-MixFix engines.

@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 if (( $# < 1 )); then
-  echo "Usage: scripts/engine.sh <mixfix|clipinn|viral|recap|hiw> [arguments...]" >&2
+  echo "Usage: scripts/engine.sh <mixfix|clipinn|viral|recap|hiw|talk> [arguments...]" >&2
   exit 2
 fi
 engine="$1"
@@ -21,7 +21,7 @@ case "$engine" in
     cd "$root/engines/hiw-studio"
     exec npm run hiw -- "$@"
     ;;
-  mixfix|clipinn|viral|recap)
+  mixfix|clipinn|viral|recap|talk)
     python="$root/engines/.venv/bin/python"
     if [[ ! -x "$python" ]]; then
       echo "Engine dependencies are missing. Run scripts/setup.sh first." >&2
@@ -29,7 +29,7 @@ case "$engine" in
     fi
     ;;
   *)
-    echo "Unknown engine '$engine'. Choose mixfix, clipinn, viral, recap, or hiw." >&2
+    echo "Unknown engine '$engine'. Choose mixfix, clipinn, viral, recap, hiw, or talk." >&2
     exit 2
     ;;
 esac
@@ -53,5 +53,9 @@ case "$engine" in
     export LLM_BACKEND="${LLM_BACKEND:-manual}"
     cd "$root/engines/recap-engine"
     exec "$python" run.py "$@"
+    ;;
+  talk)
+    cd "$root/engines/talk-edit"
+    exec "$python" talkedit.py "$@"
     ;;
 esac

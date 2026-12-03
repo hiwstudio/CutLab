@@ -66,12 +66,15 @@ if (-not $CoreOnly) {
         "engines\mixfix\requirements.txt",
         "engines\clipinn\requirements.txt",
         "engines\viral-clip-engine\requirements.txt",
-        "engines\recap-engine\requirements.txt"
+        "engines\recap-engine\requirements.txt",
+        "engines\talk-edit\requirements.txt"
     )) {
         Invoke-Checked -FilePath $enginePython -CommandArgs @("-m", "pip", "install", "-r", (Join-Path $root $requirements))
     }
     Write-Host "Installing HIW Studio dependencies..."
     Invoke-Checked -FilePath $npmCommand.Source -CommandArgs @("ci") -WorkingDirectory (Join-Path $root "engines\hiw-studio")
+    Write-Host "Installing Talk Edit render dependencies..."
+    Invoke-Checked -FilePath $npmCommand.Source -CommandArgs @("ci") -WorkingDirectory (Join-Path $root "engines\talk-edit\remotion")
 } else {
     Write-Host "Core-only setup complete. Rerun scripts\setup.ps1 later to install the bundled engines."
 }

@@ -1,0 +1,13 @@
+{
+  "name": "talk-edit-remotion",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.500",
+    "@remotion/google-fonts": "4.0.500",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.500"
+  },
+  "devDependencies": { "@types/react": "19.2.7", "typescript": "5.9.3" },
+  "scripts": { "studio": "remotion studio src/index.ts", "typecheck": "tsc" }
+}

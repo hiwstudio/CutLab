@@ -11,8 +11,8 @@ editable changes.
 - Use CutLab's built in compaction and recap workflows.
 - Bring MixFix MIX/FIX projects into CutLab with their scene timing and source
   history preserved.
-- Run Clipinn, Viral Clip Engine, Recap Engine, and HIW Studio from the bundled
-  engine pack, then bring their rendered media into the CutLab timeline.
+- Run Clipinn, Viral Clip Engine, Recap Engine, HIW Studio, and Talk Edit from the
+  bundled engine pack, then bring their rendered media into the CutLab timeline.
 - Add your own effects, workflows, profiles, and engine adapters.
 
 CutLab runs on your computer. Source files, project databases, model downloads,
@@ -62,6 +62,7 @@ scripts\engine.ps1 clipinn run "https://www.youtube.com/watch?v=VIDEO_ID" --styl
 scripts\engine.ps1 viral --mode clip "C:\Videos\interview.mp4"
 scripts\engine.ps1 recap "C:\Videos\documentary.mp4"
 scripts\engine.ps1 hiw create-project "Why We Procrastinate"
+scripts\engine.ps1 talk new my-talk "C:\Videos\talk.mp4"
 ```
 
 The Linux/macOS launcher is `bash scripts/engine.sh <engine> <arguments...>`.

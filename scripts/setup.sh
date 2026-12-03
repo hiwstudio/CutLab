@@ -52,11 +52,14 @@ if (( ! core_only )); then
     "$root/engines/mixfix/requirements.txt" \
     "$root/engines/clipinn/requirements.txt" \
     "$root/engines/viral-clip-engine/requirements.txt" \
-    "$root/engines/recap-engine/requirements.txt"; do
+    "$root/engines/recap-engine/requirements.txt" \
+    "$root/engines/talk-edit/requirements.txt"; do
     "$engine_venv/bin/python" -m pip install -r "$requirements"
   done
   echo "Installing HIW Studio dependencies..."
   (cd "$root/engines/hiw-studio" && npm ci)
+  echo "Installing Talk Edit render dependencies..."
+  (cd "$root/engines/talk-edit/remotion" && npm ci)
 else
   echo "Core-only setup complete. Rerun scripts/setup.sh later to install the bundled engines."
 fi
